@@ -5,17 +5,12 @@ export default function Header() {
     {
       title: "Proyectos",
       label: "proyectos",
-      url: "/#proyectos",
+      url: "#proyectos",
     },
     {
       title: "Sobre mí",
       label: "sobre-mi",
-      url: "/#sobre-mi",
-    },
-    {
-      title: "Contacto",
-      label: "contacto",
-      url: "roanhjs@gmail.com",
+      url: "#sobre-mi",
     },
   ];
 
@@ -35,21 +30,19 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky p-4 flex justify-center items-center ${scrolled ? "bg-zinc-800 top-5 rounded-2xl border border-zinc-500" : "top-0"}`}
+      className={`z-10 sticky p-3 min-h-10 flex justify-center items-center gap-2 transition-all duration-200 border border-transparent rounded-full ${scrolled ? "bg-gray-900/80 top-5 rounded-2xl border border-zinc-500/80 shadow-2xl backdrop-blur-sm" : "top-0"}`}
     >
-      <nav>
-        <ul className="flex gap-4 items-center justify-center">
-          {navItems.map((item) => (
-            <li
-              key={item.label}
-              className="hover:text-indigo-400 font-semibold"
-            >
-              <a href={item.url} aria-label={item.title}>
-                {item.title}
-              </a>
-            </li>
-          ))}
-        </ul>
+      <nav className="flex gap-4 items-center justify-center">
+        {navItems.map((item) => (
+          <a
+            key={item.label}
+            className="hover:text-amber-300 font-semibold text-zinc-200"
+            href={item.url}
+            aria-label={item.title}
+          >
+            {item.title}
+          </a>
+        ))}
       </nav>
     </header>
   );
